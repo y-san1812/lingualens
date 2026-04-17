@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinguaLens AI — Multi-Language OCR & Translation Platform</title>
+  <meta name="description" content="AI-powered OCR system for multi-language documents. Extract, detect, translate, and structure text from Arabic, Chinese, Japanese, Korean, Devanagari, Cyrillic and more with confidence scoring." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════ NAV ═══════════════════ -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" id="nav-logo">
+        <span class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect x="1" y="1" width="26" height="26" rx="7" stroke="url(#lg1)" stroke-width="2"/>
+            <path d="M6 10h5M6 14h10M6 18h7" stroke="url(#lg2)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M17 8l4 4-4 4" stroke="url(#lg2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="lg1" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#818cf8"/><stop offset="1" stop-color="#a78bfa"/>
+              </linearGradient>
+              <linearGradient id="lg2" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#818cf8"/><stop offset="1" stop-color="#a78bfa"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="logo-text">LinguaLens <span class="logo-ai">AI</span></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#demo">Demo</a></li>
+        <li><a href="#languages">Languages</a></li>
+        <li><a href="#output">Output</a></li>
+      </ul>
+      <a href="#demo" class="btn btn-nav">Try Demo</a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════ HERO ═══════════════════ -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-orb hero-orb-3"></div>
+      <canvas id="particles-canvas"></canvas>
+    </div>
+
+    <div class="hero-floating-scripts" aria-hidden="true">
+      <span class="fs fs-1">عَرَبِيّ</span>
+      <span class="fs fs-2">中文</span>
+      <span class="fs fs-3">日本語</span>
+      <span class="fs fs-4">한국어</span>
+      <span class="fs fs-5">हिन्दी</span>
+      <span class="fs fs-6">Кирилл</span>
+      <span class="fs fs-7">ελληνικά</span>
+      <span class="fs fs-8">עברית</span>
+      <span class="fs fs-9">தமிழ்</span>
+      <span class="fs fs-10">ภาษาไทย</span>
+      <span class="fs fs-11">বাংলা</span>
+      <span class="fs fs-12">မြန်မာ</span>
+    </div>
+
+    <div class="container hero-content">
+      <div class="badge-pill" id="hero-badge">
+        <span class="badge-dot"></span>
+        AI-Powered · Real-Time · 100+ Languages
+      </div>
+      <h1 class="hero-title" id="hero-title">
+        Point at Any Text.<br />
+        <span class="gradient-text">Extract. Translate.<br />Structure.</span>
+      </h1>
+      <p class="hero-subtitle" id="hero-subtitle">
+        The world's most advanced AI OCR platform for multi-language documents.
+        Arabic, Chinese, Japanese, Korean, Devanagari, Cyrillic — handled instantly
+        with confidence scoring and side-by-side layout preservation.
+      </p>
+      <div class="hero-ctas" id="hero-ctas">
+        <a href="#demo" class="btn btn-primary btn-lg">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9V3z"/></svg>
+          See Live Demo
+        </a>
+        <a href="#features" class="btn btn-ghost btn-lg">
+          Explore Features
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="hero-stats" id="hero-stats">
+        <div class="stat">
+          <span class="stat-num" data-target="120">0</span><span class="stat-suffix">+</span>
+          <span class="stat-label">Languages</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="99">0</span><span class="stat-suffix">%</span>
+          <span class="stat-label">Accuracy</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="8">0</span><span class="stat-suffix"> Scripts</span>
+          <span class="stat-label">Non-Latin</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="500">0</span><span class="stat-suffix">ms</span>
+          <span class="stat-label">Avg. Speed</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll-indicator">
+      <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ PROBLEM ═══════════════════ -->
+  <section class="problem-section" id="problem">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Problem Description</span>
+        <h2 class="section-title">The Challenge of <span class="gradient-text">Global Text Extraction</span></h2>
+        <p class="section-subtitle">
+          Businesses and researchers working with international documents face a fragmented,
+          error-prone workflow when dealing with non-Latin scripts and mixed-language pages.
+        </p>
+      </div>
+      <div class="problem-grid">
+        <div class="problem-card" data-delay="0">
+          <div class="problem-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v3l2 2"/></svg>
+          </div>
+          <h3>Script Complexity</h3>
+          <p>Non-Latin scripts like Arabic (RTL), CJK ideographs, Devanagari ligatures, and Cyrillic confound traditional OCR engines.</p>
+        </div>
+        <div class="problem-card" data-delay="100">
+          <div class="problem-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <h3>Mixed-Language Pages</h3>
+          <p>Real-world documents contain multiple languages on a single page — academic papers, receipts, contracts, menus — requiring per-block language identification.</p>
+        </div>
+        <div class="problem-card" data-delay="200">
+          <div class="problem-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 10h16M4 14h8"/><path d="M16 14l4 4-4 4"/></svg>
+          </div>
+          <h3>Layout Destruction</h3>
+          <p>Most OCR tools return raw text dumps, destroying paragraph hierarchies, table structures, heading levels, and column layouts present in the original document.</p>
+        </div>
+        <div class="problem-card" data-delay="300">
+          <div class="problem-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>No Confidence Metrics</h3>
+          <p>Existing solutions provide no reliability indicator — you can't know whether an extracted word is 99% certain or a rough guess, making quality assurance impossible.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FEATURES ═══════════════════ -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Features</span>
+        <h2 class="section-title">Everything You Need to <span class="gradient-text">Decode the World</span></h2>
+        <p class="section-subtitle">Eight powerful capabilities packed into one unified AI platform.</p>
+      </div>
+
+      <div class="features-grid">
+
+        <div class="feature-card feature-card--large" id="feat-upload">
+          <div class="feature-card-inner">
+            <div class="feature-icon-wrap" style="--ic:#6366f1">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <h3>Image & PDF Upload with OCR</h3>
+            <p>Drag-and-drop or click-to-upload images (PNG, JPG, TIFF, HEIC) and PDFs. Our AI engine performs full OCR on Latin and all major non-Latin scripts — Arabic, CJK, Devanagari, Cyrillic — with a single API call.</p>
+            <div class="feature-visual">
+              <div class="upload-demo">
+                <div class="upload-zone">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M8 12h8M12 8v8"/></svg>
+                  <span>Drop files here</span>
+                  <small>PDF · PNG · JPG · TIFF · HEIC</small>
+                </div>
+                <div class="file-type-badges">
+                  <span class="ftb ftb-pdf">PDF</span>
+                  <span class="ftb ftb-img">PNG</span>
+                  <span class="ftb ftb-img">JPG</span>
+                  <span class="ftb ftb-img">TIFF</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-card" id="feat-detect">
+          <div class="feature-card-inner">
+            <div class="feature-icon-wrap" style="--ic:#8b5cf6">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            </div>
+            <h3>Automatic Language Detection</h3>
+            <p>Per-block language identification with confidence scores shown inline alongside each detected segment.</p>
+            <div class="lang-detect-demo">
+              <div class="ldd-block">
+                <span class="ldd-text arabic">مرحباً بالعالم</span>
+                <span class="ldd-lang">Arabic</span>
+                <div class="confidence-bar"><div class="cb-fill" style="width:97%;--cc:#818cf8"></div></div>
+                <span class="ldd-score">97%</span>
+              </div>
+              <div class="ldd-block">
+                <span class="ldd-text cjk">日本語のテキスト</span>
+                <span class="ldd-lang">Japanese</span>
+                <div class="confidence-bar"><div class="cb-fill" style="width:95%;--cc:#a78bfa"></div></div>
+                <span class="ldd-score">95%</span>
+              </div>
+              <div class="ldd-block">
+                <span class="ldd-text devanagari">हिन्दी पाठ</span>
+                <span class="ldd-lang">Hindi</span>
+                <div class="confidence-bar"><div class="cb-fill" style="width:93%;--cc:#c4b5fd"></div></div>
+                <span class="ldd-score">93%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-card" id="feat-translate">
+          <div class="feature-card-inner">
+            <div class="feature-icon-wrap" style="--ic:#06b6d4">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12M9 2v3"/><path d="M14 18l2-5 2 5"/><path d="M13.5 16h5"/><path d="M22 22h-7"/></svg>
+            </div>
+            <h3>Translation & Back-Translation</h3>
+            <p>Auto-translate to English, plus optional back-translation to any user-selected target language — French, Spanish, German, Hindi, and more.</p>
+            <div class="translate-demo">
+              <div class="td-row">
+                <span class="td-flag">🇨🇳</span>
+                <span class="td-original">你好世界</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                <span class="td-english">Hello World</span>
+              </div>
+              <div class="td-row">
+                <span class="td-flag">🇸🇦</span>
+                <span class="td-original arabic">مرحباً بك</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                <span class="td-english">Welcome to you</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-card" id="feat-mixed">
+          <div class="feature-card-inner">
+            <div class="feature-icon-wrap" style="--ic:#ec4899">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M8 10h8M8 14h5"/><circle cx="17" cy="14" r="2" fill="currentColor"/></svg>
+            </div>
+            <h3>Mixed-Language Documents</h3>
+            <p>Handles multiple scripts co-existing on a single page. Each text block is independently detected and processed without cross-contamination.</p>
+            <div class="mixed-lang-visual">
+              <div class="ml-block" style="--bc:#6366f1">中文</div>
+              <div class="ml-block" style="--bc:#8b5cf6">عَرَبِيّ</div>
+              <div class="ml-block" style="--bc:#06b6d4">English</div>
+              <div class="ml-block" style="--bc:#ec4899">한국어</div>
+              <div class="ml-block" style="--bc:#f59e0b">हिन्दी</div>
+              <div class="ml-block" style="--bc:#10b981">Кирилл</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-card feature-card--large" id="feat-layout">
+          <div class="feature-card-inner">
+            <div class="feature-icon-wrap" style="--ic:#10b981">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            </div>
+            <h3>Layout Preservation</h3>
+            <p>Paragraph structure, headings, table cells, and multi-column layouts are maintained. The AI maps spatial relationships between text blocks to reconstruct reading order and hierarchy.</p>
+            <div class="layout-demo">
+              <div class="ld-page">
+                <div class="ld-heading">■ Document Heading</div>
+                <div class="ld-cols">
+                  <div class="ld-col">
+                    <div class="ld-para"></div>
+                    <div class="ld-para ld-para-short"></div>
+                  </div>
+                  <div class="ld-col">
+                    <div class="ld-table">
+                      <div class="ld-table-row"><div class="ld-cell"></div><div class="ld-cell"></div></div>
+                      <div class="ld-table-row"><div class="ld-cell"></div><div class="ld-cell"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <svg class="ld-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <div class="ld-page ld-page-out">
+                <div class="ld-heading highlight-h">■ Document Heading</div>
+                <div class="ld-cols">
+                  <div class="ld-col">
+                    <div class="ld-para highlight-p"></div>
+                    <div class="ld-para ld-para-short highlight-p"></div>
+                  </div>
+                  <div class="ld-col">
+                    <div class="ld-table">
+                      <div class="ld-table-row"><div class="ld-cell highlight-t"></div><div class="ld-cell highlight-t"></div></div>
+                      <div class="ld-table-row"><div class="ld-cell highlight-t"></div><div class="ld-cell highlight-t"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-card" id="feat-sidebyside">
+          <div class="feature-card-inner">
+            <div class="feature-icon-wrap" style="--ic:#f59e0b">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="9" height="18" rx="1"/><rect x="13" y="3" width="9" height="18" rx="1"/></svg>
+            </div>
+            <h3>Side-by-Side Viewer</h3>
+            <p>Original image with colored bounding-box highlights rendered next to extracted text — scroll to compare any section at a glance.</p>
+          </div>
+        </div>
+
+        <div class="feature-card" id="feat-json">
+          <div class="feature-card-inner">
+            <div class="feature-icon-wrap" style="--ic:#6366f1">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3>Structured JSON Output</h3>
+            <p>Every text block exports as a JSON object with <code>language</code>, <code>confidence</code>, <code>original_text</code>, <code>translation</code>, and bounding-box coordinates.</p>
+          </div>
+        </div>
+
+        <div class="feature-card" id="feat-export">
+          <div class="feature-card-inner">
+            <div class="feature-icon-wrap" style="--ic:#ef4444">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            </div>
+            <h3>Translated PDF Export</h3>
+            <p>Export a full translated PDF with original layout preserved — all text replaced with English (or chosen target language) while maintaining font sizes, columns, and page structure.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ HOW IT WORKS ═══════════════════ -->
+  <section class="how-section" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">How It Works</span>
+        <h2 class="section-title">Four Steps from <span class="gradient-text">Image to Insight</span></h2>
+      </div>
+      <div class="steps-timeline">
+        <div class="step-item" data-step="01">
+          <div class="step-icon-wrap">
+            <div class="step-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+          </div>
+          <div class="step-content">
+            <h3>Upload Document</h3>
+            <p>Drag-and-drop any image or PDF — scanned, photographed, or digital. The system auto-detects page count and resolution.</p>
+          </div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-item" data-step="02">
+          <div class="step-icon-wrap">
+            <div class="step-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+          </div>
+          <div class="step-content">
+            <h3>AI Vision & OCR</h3>
+            <p>Our neural engine segments the page into text blocks, applies script-specific OCR models, and extracts raw text with pixel-level bounding boxes.</p>
+          </div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-item" data-step="03">
+          <div class="step-icon-wrap">
+            <div class="step-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+            </div>
+          </div>
+          <div class="step-content">
+            <h3>Detect & Translate</h3>
+            <p>Each block is run through language detection (100+ languages) and translated to English or your chosen language, with confidence scores assigned.</p>
+          </div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-item" data-step="04">
+          <div class="step-icon-wrap">
+            <div class="step-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+          </div>
+          <div class="step-content">
+            <h3>Export Results</h3>
+            <p>Download structured JSON for developers, view the side-by-side annotated image, or export a fully translated PDF preserving original layout.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ DEMO ═══════════════════ -->
+  <section class="demo-section" id="demo">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Interactive Demo</span>
+        <h2 class="section-title">Experience the <span class="gradient-text">Side-by-Side Viewer</span></h2>
+        <p class="section-subtitle">Upload a document to see AI extraction with bounding boxes and extracted text in real time.</p>
+      </div>
+
+      <div class="demo-workspace" id="demo-workspace">
+        <!-- Upload Panel -->
+        <div class="demo-upload-panel" id="demo-upload-panel">
+          <div class="demo-drop-zone" id="demo-drop-zone">
+            <div class="ddz-icon">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <h3>Drop your document here</h3>
+            <p>Supports PDF, PNG, JPG, TIFF, HEIC</p>
+            <label class="btn btn-primary" for="file-input">Browse Files</label>
+            <input type="file" id="file-input" accept=".pdf,.png,.jpg,.jpeg,.tiff,.tif,.heic" style="display:none" />
+          </div>
+          <div class="demo-options">
+            <div class="option-group">
+              <label>Target Translation Language</label>
+              <select id="target-language" class="demo-select">
+                <option value="en">English</option>
+                <option value="ar">Arabic</option>
+                <option value="bn">Bengali</option>
+                <option value="zh-CN">Chinese (Simplified)</option>
+                <option value="zh-TW">Chinese (Traditional)</option>
+                <option value="nl">Dutch</option>
+                <option value="fr">French</option>
+                <option value="de">German</option>
+                <option value="gu">Gujarati</option>
+                <option value="hi">Hindi</option>
+                <option value="it">Italian</option>
+                <option value="ja">Japanese</option>
+                <option value="ko">Korean</option>
+                <option value="mr">Marathi</option>
+                <option value="pl">Polish</option>
+                <option value="pt">Portuguese</option>
+                <option value="ru">Russian</option>
+                <option value="es">Spanish</option>
+                <option value="sv">Swedish</option>
+                <option value="ta">Tamil</option>
+                <option value="te">Telugu</option>
+                <option value="th">Thai</option>
+                <option value="tr">Turkish</option>
+                <option value="uk">Ukrainian</option>
+                <option value="ur">Urdu</option>
+                <option value="vi">Vietnamese</option>
+              </select>
+            </div>
+            <div class="option-group">
+              <label>Output Format</label>
+              <div class="toggle-group">
+                <button class="tg-btn active" id="tg-sidebyside" data-view="sidebyside">Side-by-Side</button>
+                <button class="tg-btn" id="tg-json" data-view="json">JSON</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results Panel (shown after "upload") -->
+        <div class="demo-results" id="demo-results" style="display:none">
+          <div class="demo-toolbar">
+            <div class="demo-file-info">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span id="demo-filename">sample_doc.pdf</span>
+              <span class="demo-pages">1 page</span>
+            </div>
+            <div class="demo-tool-btns">
+              <button class="dtb" id="export-json-btn" title="Export JSON">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                JSON
+              </button>
+              <button class="dtb dtb-accent" id="export-pdf-btn" title="Export PDF">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Export PDF
+              </button>
+              <button class="dtb" id="reset-demo-btn" title="Reset">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="demo-viewer" id="demo-viewer-sidebyside">
+            <!-- Original Image Side -->
+            <div class="viewer-pane viewer-original">
+              <div class="viewer-pane-header">
+                <span>Original Document</span>
+                <span class="pane-badge">OCR</span>
+              </div>
+              <div class="viewer-img-wrap" id="viewer-img-wrap">
+                <canvas id="ocr-canvas"></canvas>
+                <!-- Bounding box overlays will be injected here -->
+              </div>
+            </div>
+            <!-- Extracted Text Side -->
+            <div class="viewer-pane viewer-extracted">
+              <div class="viewer-pane-header">
+                <span>Extracted & Translated</span>
+                <span class="pane-badge pane-badge-green">AI</span>
+              </div>
+              <div class="extracted-blocks" id="extracted-blocks">
+                <!-- JS will populate -->
+              </div>
+            </div>
+          </div>
+
+          <!-- JSON View -->
+          <div class="demo-json-view" id="demo-viewer-json" style="display:none">
+            <pre class="json-output" id="json-output"></pre>
+          </div>
+        </div>
+
+        <!-- Processing Overlay -->
+        <div class="processing-overlay" id="processing-overlay" style="display:none">
+          <div class="po-inner">
+            <div class="po-spinner"></div>
+            <div class="po-steps" id="po-steps">
+              <div class="po-step active" id="po-step-1">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                Preprocessing image...
+              </div>
+              <div class="po-step" id="po-step-2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                Detecting text blocks...
+              </div>
+              <div class="po-step" id="po-step-3">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                Running OCR models...
+              </div>
+              <div class="po-step" id="po-step-4">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                Identifying languages...
+              </div>
+              <div class="po-step" id="po-step-5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                Translating text...
+              </div>
+              <div class="po-step" id="po-step-6">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                Structuring output...
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /demo-workspace -->
+    </div>
+  </section>
+
+  <!-- ═══════════════════ LANGUAGES ═══════════════════ -->
+  <section class="languages-section" id="languages">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Supported Scripts</span>
+        <h2 class="section-title">Built for Every <span class="gradient-text">Writing System</span></h2>
+        <p class="section-subtitle">Dedicated AI models trained on each script family for maximum accuracy.</p>
+      </div>
+      <div class="scripts-grid">
+        <div class="script-card" id="sc-arabic">
+          <div class="script-symbol">عَرَبِيّ</div>
+          <div class="script-info">
+            <h3>Arabic</h3>
+            <p>Right-to-left cursive script. Includes Arabic, Persian, Urdu, Pashto.</p>
+            <div class="script-langs">
+              <span>Arabic</span><span>Persian/Farsi</span><span>Urdu</span><span>Pashto</span>
+            </div>
+          </div>
+          <div class="script-accuracy"><span>98.2</span>% accuracy</div>
+        </div>
+        <div class="script-card" id="sc-cjk">
+          <div class="script-symbol">中文</div>
+          <div class="script-info">
+            <h3>CJK Scripts</h3>
+            <p>Chinese, Japanese, and Korean ideographic and syllabic scripts.</p>
+            <div class="script-langs">
+              <span>Mandarin</span><span>Japanese</span><span>Korean</span><span>Cantonese</span>
+            </div>
+          </div>
+          <div class="script-accuracy"><span>97.8</span>% accuracy</div>
+        </div>
+        <div class="script-card" id="sc-devanagari">
+          <div class="script-symbol">हिन्दी</div>
+          <div class="script-info">
+            <h3>Devanagari</h3>
+            <p>Abugida script for Hindi, Sanskrit, Marathi, Nepali, and more.</p>
+            <div class="script-langs">
+              <span>Hindi</span><span>Sanskrit</span><span>Marathi</span><span>Nepali</span>
+            </div>
+          </div>
+          <div class="script-accuracy"><span>96.5</span>% accuracy</div>
+        </div>
+        <div class="script-card" id="sc-cyrillic">
+          <div class="script-symbol">Кирилл</div>
+          <div class="script-info">
+            <h3>Cyrillic</h3>
+            <p>Alphabet used by Russian, Bulgarian, Serbian, Ukrainian, and others.</p>
+            <div class="script-langs">
+              <span>Russian</span><span>Bulgarian</span><span>Serbian</span><span>Ukrainian</span>
+            </div>
+          </div>
+          <div class="script-accuracy"><span>99.1</span>% accuracy</div>
+        </div>
+        <div class="script-card" id="sc-latin">
+          <div class="script-symbol">Abc</div>
+          <div class="script-info">
+            <h3>Latin Extended</h3>
+            <p>All Latin-based scripts including diacritics, ligatures, and special characters.</p>
+            <div class="script-langs">
+              <span>English</span><span>French</span><span>German</span><span>Spanish</span><span>Portuguese</span><span>Italian</span><span>Dutch</span><span>Polish</span><span>Turkish</span><span>Vietnamese</span><span>Swedish</span>
+            </div>
+          </div>
+          <div class="script-accuracy"><span>99.6</span>% accuracy</div>
+        </div>
+        <div class="script-card" id="sc-greek">
+          <div class="script-symbol">ελλάδα</div>
+          <div class="script-info">
+            <h3>Greek & Hebrew</h3>
+            <p>Classical and modern Greek alongside Hebrew block and cursive scripts.</p>
+            <div class="script-langs">
+              <span>Greek</span><span>Modern Greek</span><span>Hebrew</span>
+            </div>
+          </div>
+          <div class="script-accuracy"><span>97.3</span>% accuracy</div>
+        </div>
+        <div class="script-card" id="sc-south-asian">
+          <div class="script-symbol">বাংলা</div>
+          <div class="script-info">
+            <h3>South Asian Scripts</h3>
+            <p>Major Indic scripts beyond Devanagari — Bengali, Tamil, Telugu, Gujarati, Kannada, and Malayalam.</p>
+            <div class="script-langs">
+              <span>Bengali</span><span>Tamil</span><span>Telugu</span><span>Gujarati</span><span>Kannada</span><span>Malayalam</span>
+            </div>
+          </div>
+          <div class="script-accuracy"><span>95.4</span>% accuracy</div>
+        </div>
+        <div class="script-card" id="sc-thai">
+          <div class="script-symbol">ภาษาไทย</div>
+          <div class="script-info">
+            <h3>Thai & Southeast Asian</h3>
+            <p>Thai abugida script and Myanmar (Burmese) script with complex stacking consonants.</p>
+            <div class="script-langs">
+              <span>Thai</span><span>Burmese</span>
+            </div>
+          </div>
+          <div class="script-accuracy"><span>96.1</span>% accuracy</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ JSON OUTPUT ═══════════════════ -->
+  <section class="output-section" id="output">
+    <div class="container">
+      <div class="output-grid">
+        <div class="output-desc">
+          <span class="section-tag">Structured Output</span>
+          <h2 class="section-title">Developer-Ready <span class="gradient-text">JSON Format</span></h2>
+          <p>Every extracted block is serialized as a rich JSON object. Integrate LinguaLens directly into your pipeline — ingest, transform, and build on top of extracted text with full metadata.</p>
+          <ul class="output-features-list">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Block ID and page number
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Detected language code (ISO 639-1)
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              OCR confidence score (0–1)
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Original extracted text
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              English translation
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Back-translation (optional)
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Pixel bounding box coordinates
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Block type: paragraph / heading / table_cell
+            </li>
+          </ul>
+          <div class="output-export-btns">
+            <button class="btn btn-primary" id="copy-json-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copy JSON
+            </button>
+            <button class="btn btn-ghost" id="schema-btn">View Full Schema</button>
+          </div>
+        </div>
+        <div class="output-code-wrap">
+          <div class="code-window">
+            <div class="cw-header">
+              <div class="cw-dots">
+                <span class="cw-dot cw-red"></span>
+                <span class="cw-dot cw-yellow"></span>
+                <span class="cw-dot cw-green"></span>
+              </div>
+              <span class="cw-title">output.json</span>
+              <button class="cw-copy-btn" id="cw-copy" title="Copy">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              </button>
+            </div>
+            <pre class="cw-body" id="sample-json-output"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ CTA ═══════════════════ -->
+  <section class="cta-section" id="cta">
+    <div class="container">
+      <div class="cta-card">
+        <div class="cta-orb cta-orb-1"></div>
+        <div class="cta-orb cta-orb-2"></div>
+        <div class="cta-content">
+          <span class="section-tag">Get Started</span>
+          <h2 class="cta-title">Ready to Decode the World's Documents?</h2>
+          <p class="cta-subtitle">Join thousands of researchers, businesses, and developers unlocking multilingual content with AI precision.</p>
+          <div class="cta-btns">
+            <a href="#demo" class="btn btn-primary btn-lg">Start Free Demo</a>
+            <a href="#features" class="btn btn-ghost btn-lg">Explore Features</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo" style="margin-bottom:1rem">
+            <span class="logo-icon">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+                <rect x="1" y="1" width="26" height="26" rx="7" stroke="url(#flg1)" stroke-width="2"/>
+                <path d="M6 10h5M6 14h10M6 18h7" stroke="url(#flg2)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M17 8l4 4-4 4" stroke="url(#flg2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs>
+                  <linearGradient id="flg1" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#818cf8"/><stop offset="1" stop-color="#a78bfa"/>
+                  </linearGradient>
+                  <linearGradient id="flg2" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#818cf8"/><stop offset="1" stop-color="#a78bfa"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <span class="logo-text">LinguaLens <span class="logo-ai">AI</span></span>
+          </a>
+          <p>AI-powered OCR & translation for every language on Earth. Point. Extract. Understand.</p>
+        </div>
+        <div class="footer-links-grid">
+          <div class="footer-col">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="#features">Features</a></li>
+              <li><a href="#how-it-works">How It Works</a></li>
+              <li><a href="#demo">Live Demo</a></li>
+              <li><a href="#languages">Supported Languages</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Output</h4>
+            <ul>
+              <li><a href="#output">JSON Schema</a></li>
+              <li><a href="#output">PDF Export</a></li>
+              <li><a href="#output">API Docs</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Scripts</h4>
+            <ul>
+              <li><a href="#languages">Arabic / RTL</a></li>
+              <li><a href="#languages">CJK</a></li>
+              <li><a href="#languages">Devanagari</a></li>
+              <li><a href="#languages">Cyrillic</a></li>
+              <li><a href="#languages">Latin Extended</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 LinguaLens AI. All rights reserved.</p>
+        <p>Built with ♥ for a multilingual world.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
